@@ -23,6 +23,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
   const sayfa = e.request.mode === 'navigate';
+  // liste.html (moderatörün cevap sayfası) uygulamanın parçası değil: hep internetten açılır
+  if (new URL(e.request.url).pathname.endsWith('/liste.html')) return;
   e.respondWith(
     caches.open(DEPO)
       .then((c) => c.match(sayfa ? './' : e.request, { ignoreSearch: true }))
